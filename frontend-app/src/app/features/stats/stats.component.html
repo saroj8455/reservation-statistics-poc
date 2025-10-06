@@ -1,0 +1,80 @@
+<div class="container mx-auto p-4 max-w-6xl">
+
+  <div class="text-3xl text-blue-600 font-bold mb-4">Reservation Statistics</div>
+
+
+  <form class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end mb-6">
+    <!-- Restaurant -->
+    <label class="flex flex-col">
+      <span class="text-sm">Restaurant (betriebId)</span>
+      <input type="number" class="border rounded p-2" [(ngModel)]="bid" name="bid" (change)="load()" />
+    </label>
+
+    <!-- From -->
+    <label class="flex flex-col">
+      <span class="text-sm">From</span>
+      <input type="date" class="border rounded p-2" [(ngModel)]="from_" name="from" (change)="load()" />
+    </label>
+
+    <!-- To -->
+    <label class="flex flex-col">
+      <span class="text-sm">To</span>
+      <input type="date" class="border rounded p-2" [(ngModel)]="to_" name="to" (change)="load()" />
+    </label>
+
+    <!-- ✅ Sort dropdown (add this block here) -->
+    <label class="flex flex-col">
+      <span class="text-sm">Sort by</span>
+      <select class="border rounded p-2" [value]="sortBy()" (change)="onSortChange($any($event.target).value)">
+        <option value="res_desc">Reservations ↓</option>
+        <option value="res_asc">Reservations ↑</option>
+        <option value="avg_desc">Avg size ↓</option>
+        <option value="avg_asc">Avg size ↑</option>
+      </select>
+    </label>
+
+    <!-- Apply -->
+    <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2" (click)="load()">
+      Apply
+    </button>
+  </form>
+
+
+
+
+  <div *ngIf="loading()">Loading…</div>
+  <div *ngIf="error()" class="text-red-600">{{ error() }}</div>
+
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="h-80 border rounded p-3">
+      <canvas baseChart [type]="'line'" [data]="lineData" [options]="lineOptions"></canvas>
+    </div>
+
+
+    <div class="h-80 border rounded p-3">
+      <canvas baseChart [type]="'bar'" [data]="barData" [options]="barOptions"></canvas>
+    </div>
+  </div>
+
+
+  <div class="mt-6 overflow-auto">
+    <table class="min-w-full text-sm">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="p-2">Weekday</th>
+          <th class="p-2">Reservations</th>
+          <th class="p-2">Avg Group Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- <tr *ngFor="let w of weekdays()" class="border-b"> -->
+        <tr *ngFor="let w of weekdays()" class="border-b">
+          <td class="p-2">{{ ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w.weekday] }}</td>
+          <td class="p-2">{{ w.reservationCount }}</td>
+          <td class="p-2">{{ w.avgGroupSize }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

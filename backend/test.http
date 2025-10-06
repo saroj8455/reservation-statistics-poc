@@ -1,0 +1,7 @@
+
+### Health Check
+GET http://localhost:4000/health
+
+
+### Fetch Reservation Statistics
+GET http://localhost:4000/api/stats/overview?betriebId=1&from=2025-09-01&to=2025-09-30
